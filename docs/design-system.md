@@ -173,7 +173,7 @@ Thanh điều khiển phát lại trace ở đáy Dark IDE Inspector gồm:
 
 Chip dạng pill (`rounded-full`, `border-dashed`), phân biệt trực quan giữa **Thử tấn công** (`danger` tinh tế + icon `ShieldAlert` ẩn với screen reader) và **Luồng hợp lệ** (`success` tinh tế + icon `CheckCircle2` ẩn với screen reader) trong khi vẫn giữ nguyên tên truy cập của chip. Bấm chip điền dữ liệu vào form, kích hoạt hiệu ứng nháy ô nhập (`450ms`), giữ viền liền (`aria-pressed`), hiển thị mô tả kèm gợi ý bấm nút gửi ngay bên dưới.
 
-Các thành phần hỗ trợ người mới (`WelcomeBanner`, `LabBeginnerCard`, `LabStepperCard`, `OutcomeCoachPanel`, `LabCatalogModal`, `GlossaryModal`, `TraceLegendBar`) đều tuân thủ cùng hệ màu ngữ nghĩa, dùng `<dialog>` chuẩn HTML, và không chặn thao tác trực tiếp trên MiniShop Sandbox.
+Các thành phần hỗ trợ người mới (`WelcomeBanner`, `LabBeginnerCard`, `OutcomeCoachPanel`, `GlossaryModal`, `TraceLegendBar`) đều tuân thủ cùng hệ màu ngữ nghĩa, dùng `<dialog>` chuẩn HTML, và không chặn thao tác trực tiếp trên MiniShop Sandbox.
 
 ### Primitive dùng chung (`core/frontend/src/components/ui/`)
 

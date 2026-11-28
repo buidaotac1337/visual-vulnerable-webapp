@@ -114,10 +114,6 @@ export const UI_LABELS = {
     text: 'Về Chia đôi',
     tip: 'Quay lại bố cục chia hai cột Chia đôi.',
   },
-  labCatalog: {
-    text: 'Lộ trình',
-    tip: 'Xem danh mục các bài lab theo mức độ từ Cơ bản đến Trung bình và theo dõi tiến độ học.',
-  },
   glossary: {
     text: 'Từ điển',
     tip: 'Tra cứu thuật ngữ bảo mật web và giao diện VVWA bằng ví dụ đời thường.',

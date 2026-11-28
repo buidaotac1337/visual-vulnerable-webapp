@@ -43,14 +43,12 @@ interface TopControlBarProps {
   colorMode?: ColorModePreference;
   onChangeColorMode?: (next: ColorModePreference) => void;
   layoutMode?: WorkspaceLayoutMode;
-  passedLabsCount?: number;
   isResettingDb: boolean;
   isVerifying: boolean;
   isDownloading: boolean;
   onSelectLab: (labId: string) => void;
   onChangeMode: (nextMode: WorkspaceMode) => void;
   onChangeLayoutMode?: (nextMode: WorkspaceLayoutMode) => void;
-  onOpenCatalog?: () => void;
   onOpenGlossary?: () => void;
   onResetDb: () => void;
   onVerify: () => void;
@@ -132,14 +130,12 @@ function TopControlBarInner({
   colorMode,
   onChangeColorMode,
   layoutMode = 'split',
-  passedLabsCount = 0,
   isResettingDb,
   isVerifying,
   isDownloading,
   onSelectLab,
   onChangeMode,
   onChangeLayoutMode,
-  onOpenCatalog,
   onOpenGlossary,
   onResetDb,
   onVerify,
@@ -166,9 +162,7 @@ function TopControlBarInner({
         <ToolbarLabNav
           labs={labs}
           selectedLabId={selectedLab?.id ?? ''}
-          passedLabsCount={passedLabsCount}
           onSelectLab={onSelectLab}
-          onOpenCatalog={onOpenCatalog}
           onOpenGlossary={onOpenGlossary}
         />
 
