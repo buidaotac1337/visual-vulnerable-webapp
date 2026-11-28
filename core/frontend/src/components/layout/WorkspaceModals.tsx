@@ -3,25 +3,22 @@ import type { JSX } from 'react';
 import type { LabWorkspaceController, LearningProgressController } from '@/hooks';
 
 import { GlossaryModal } from '../guide';
-import { LabCatalogModal } from '../learning';
 import { VerifyModal } from '../verify';
 
-/** Props for the root modal host bundling Verify, Lab Catalog, and Security Glossary dialogs. */
+/** Props for the root modal host bundling the Verify and Security Glossary dialogs. */
 export interface WorkspaceModalsProps {
   ws: LabWorkspaceController;
   progress: LearningProgressController;
   hasFrontendTests: boolean;
-  isCatalogOpen: boolean;
   isGlossaryOpen: boolean;
   glossaryTermId: string | null;
   onOpenDiff: () => void;
-  onCloseCatalog: () => void;
   onCloseGlossary: () => void;
 }
 
 /**
- * Render the three native `<dialog>` overlays owned by the workspace shell:
- * Test My Fix verification, Learning Path Lab Catalog, and Beginner Security Glossary.
+ * Render the native `<dialog>` overlays owned by the workspace shell:
+ * Test My Fix verification and the Beginner Security Glossary.
  *
  * @param props - Workspace/progress controllers and dialog open/close handlers.
  * @returns Fragment mounting all workspace dialogs.
@@ -30,11 +27,9 @@ export function WorkspaceModals({
   ws,
   progress,
   hasFrontendTests,
-  isCatalogOpen,
   isGlossaryOpen,
   glossaryTermId,
   onOpenDiff,
-  onCloseCatalog,
   onCloseGlossary,
 }: WorkspaceModalsProps): JSX.Element {
   const selectedId = ws.selectedLab?.id ?? null;
@@ -58,15 +53,6 @@ export function WorkspaceModals({
         onOpenDiff={onOpenDiff}
         onNextLab={nextLab ? () => ws.selectLab(nextLab.id) : undefined}
         nextLabTitle={nextLab?.title ?? null}
-      />
-
-      <LabCatalogModal
-        isOpen={isCatalogOpen}
-        labs={ws.labs}
-        selectedLabId={selectedId}
-        getLabProgress={progress.getLabProgress}
-        onSelectLab={ws.selectLab}
-        onClose={onCloseCatalog}
       />
 
       <GlossaryModal

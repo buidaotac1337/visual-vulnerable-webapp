@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { App } from '@/App';
@@ -189,37 +189,24 @@ describe('Beginner end-to-end UX workspace flow', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: 'Đóng từ điển' }));
 
-    // Open catalog from TopControlBar and verify 0/2 counter
-    const catalogBtn = screen.getByRole('button', { name: 'Lộ trình' });
-    expect(catalogBtn).toHaveTextContent('0/2');
-    fireEvent.click(catalogBtn);
-    expect(await screen.findByText('Lộ trình học 2 bài lab bảo mật')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Đóng danh sách bài lab' }));
-
     // Execute vulnerable action -> OutcomeCoachPanel suggests switching to Secure
     const loginBtn = await screen.findByRole('button', { name: 'Đăng nhập MiniShop' });
     fireEvent.click(loginBtn);
     const switchBtn = await screen.findByRole('button', { name: 'Gạt sang Secure để so sánh' });
-    expect(await screen.findByText('1 / 4 bước')).toBeInTheDocument();
 
-    // Click coaching CTA -> switches to Secure, run again -> marks step 2 + shows Diff CTA
+    // Click coaching CTA -> switches to Secure, run again -> shows Diff CTA
     fireEvent.click(switchBtn);
     expect(screen.getByRole('radio', { name: 'Secure' })).toHaveAttribute('aria-checked', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Đăng nhập MiniShop' }));
     const openDiffBtn = await screen.findByRole('button', { name: 'Xem Diff bản vá' });
-    expect(await screen.findByText('2 / 4 bước')).toBeInTheDocument();
 
-    // Click Diff CTA -> opens Diff tab with beginner legend & marks step 3
+    // Click Diff CTA -> opens Diff tab with beginner legend
     fireEvent.click(openDiffBtn);
     expect(await screen.findByText(/Dòng lỗi cần bỏ\/sửa/)).toBeInTheDocument();
-    expect(await screen.findByText('3 / 4 bước')).toBeInTheDocument();
 
-    // Run Test My Fix -> passes, marks step 4, updates counter to 1/2, offers next lab CTA
+    // Run Test My Fix -> passes and offers the next unfinished lab
     fireEvent.click(screen.getByRole('button', { name: 'Test My Fix' }));
     expect(await screen.findByText(/1 \/ 1 PASS/)).toBeInTheDocument();
-    await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Lộ trình' })).toHaveTextContent('1/2');
-    });
     expect(screen.getByRole('button', { name: /Học tiếp: Stored XSS/ })).toBeInTheDocument();
   });
 });

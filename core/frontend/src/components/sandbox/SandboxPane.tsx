@@ -1,11 +1,9 @@
 import { Component, memo, Suspense } from 'react';
 import type { JSX, ReactNode } from 'react';
 
-import type { LabStepProgress } from '@/hooks';
 import { getLazyLabView, UI_LABELS } from '@/lib';
 import type {
   ExecuteActionOptions,
-  InspectorTab,
   LabExecutionResponse,
   LabMetadata,
   LabMode,
@@ -20,7 +18,7 @@ import type {
 } from '@/types';
 
 import { LabBeginnerCard } from '../guide';
-import { LabStepperCard, WelcomeBanner } from '../learning';
+import { WelcomeBanner } from '../learning';
 import { FlowPipeline } from '../pipeline';
 import { ActorSwitcher } from './ActorSwitcher';
 import { EmptyLabFallback } from './EmptyLabFallback';
@@ -33,7 +31,6 @@ interface SandboxPaneProps {
   mode: LabMode;
   /** Song song view: show the run-order note and skip single-mode coaching (ADR-0010). */
   isCompare?: boolean;
-  activeTab?: InspectorTab;
   hasFrontendSink?: boolean;
   actors: readonly string[];
   actor: string | null;
@@ -49,7 +46,6 @@ interface SandboxPaneProps {
   playbackStatus: PlaybackStatus;
   playbackSpeed: TracePlaybackSpeed;
   showWelcomeBanner?: boolean;
-  labProgress?: LabStepProgress;
   onPayloadChange: (next: LabPayload) => void;
   onChangeActor: (name: string) => void;
   onSelectSamplePayload: (sample: SamplePayload) => void;
@@ -61,7 +57,6 @@ interface SandboxPaneProps {
   onSelectPipelineLayer: (layer: TraceLayer) => void;
   onSelectPipelineStep: (index: number) => void;
   onDismissWelcome?: () => void;
-  onOpenCatalog?: () => void;
   onOpenGlossary?: (termId?: string) => void;
   onSwitchMode?: (mode: LabMode) => void;
   onOpenDiff?: () => void;
@@ -133,7 +128,7 @@ function renderLabViewSlot(props: SandboxPaneProps): JSX.Element {
 }
 
 function renderBeginnerGuidance(props: SandboxPaneProps): JSX.Element | null {
-  const { lab, labProgress, onSwitchMode, onOpenDiff, onOpenVerify, onOpenGlossary } = props;
+  const { lab, onOpenGlossary } = props;
   if (!lab) {
     return null;
   }
@@ -154,20 +149,6 @@ function renderBeginnerGuidance(props: SandboxPaneProps): JSX.Element | null {
 
       {onOpenGlossary && (
         <LabBeginnerCard key={`guide-${lab.id}`} lab={lab} onOpenTerm={onOpenGlossary} />
-      )}
-
-      {labProgress && onSwitchMode && onOpenDiff && onOpenVerify && (
-        <LabStepperCard
-          key={`stepper-${lab.id}`}
-          labTitle={lab.title}
-          progress={labProgress}
-          mode={props.mode}
-          activeTab={props.activeTab ?? 'backend'}
-          defaultExpanded={false}
-          onSwitchMode={onSwitchMode}
-          onOpenDiff={onOpenDiff}
-          onOpenVerify={onOpenVerify}
-        />
       )}
     </>
   );
@@ -205,10 +186,10 @@ function renderOutcomeCoach(props: SandboxPaneProps): JSX.Element | null {
 
 /**
  * Render the Light-surface MiniShop Sandbox column housing onboarding guidance,
- * FlowPipeline, beginner lab briefing & 4-step checklist, dynamic LabView plugin,
+ * FlowPipeline, beginner lab briefing, dynamic LabView plugin,
  * 1-click PayloadChipBar, and contextual OutcomeCoachPanel.
  *
- * @param props - Active lab, execution state, pipeline nodes, progress, and callbacks.
+ * @param props - Active lab, execution state, pipeline nodes, and callbacks.
  * @returns Rendered SandboxPane column content.
  */
 function SandboxPaneInner(props: SandboxPaneProps): JSX.Element {
@@ -216,17 +197,13 @@ function SandboxPaneInner(props: SandboxPaneProps): JSX.Element {
 
   return (
     <div className="flex flex-col gap-4">
-      {props.showWelcomeBanner &&
-        props.onOpenCatalog &&
-        props.onOpenGlossary &&
-        props.onDismissWelcome && (
-          <WelcomeBanner
-            isVisible
-            onOpenCatalog={props.onOpenCatalog}
-            onOpenGlossary={() => props.onOpenGlossary?.()}
-            onDismiss={props.onDismissWelcome}
-          />
-        )}
+      {props.showWelcomeBanner && props.onOpenGlossary && props.onDismissWelcome && (
+        <WelcomeBanner
+          isVisible
+          onOpenGlossary={() => props.onOpenGlossary?.()}
+          onDismiss={props.onDismissWelcome}
+        />
+      )}
 
       <FlowPipeline
         nodes={props.pipelineNodes}
@@ -270,6 +247,6 @@ function SandboxPaneInner(props: SandboxPaneProps): JSX.Element {
 
 /**
  * Memoized MiniShop Sandbox column housing onboarding guidance, FlowPipeline,
- * beginner lab briefing, 4-step checklist, dynamic LabView plugin, and OutcomeCoachPanel.
+ * beginner lab briefing, dynamic LabView plugin, and OutcomeCoachPanel.
  */
 export const SandboxPane = memo(SandboxPaneInner);

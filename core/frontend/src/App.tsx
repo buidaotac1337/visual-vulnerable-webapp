@@ -46,36 +46,9 @@ function usePipelineView(ws: LabWorkspaceController): PipelineView {
   }, [compare, trace, activeIndex, jumpToStep]);
 }
 
-function useProgressMilestoneSync(
-  ws: LabWorkspaceController,
-  progress: LearningProgressController,
-): void {
-  const { markExploredVulnerable, markComparedSecure, markViewedDiff, markPassedVerify } = progress;
-
-  useEffect(() => {
-    if (!ws.lastResponse || !ws.lastResponse.ok) {
-      return;
-    }
-    const { lab_id: labId, mode } = ws.lastResponse.meta;
-    if (mode === 'vulnerable') {
-      markExploredVulnerable(labId);
-    } else {
-      markComparedSecure(labId);
-    }
-  }, [ws.lastResponse, markExploredVulnerable, markComparedSecure]);
-
-  useEffect(() => {
-    if (ws.activeTab === 'diff' && ws.selectedLab) {
-      markViewedDiff(ws.selectedLab.id);
-    }
-  }, [ws.activeTab, ws.selectedLab, markViewedDiff]);
-
-  useEffect(() => {
-    if (ws.compareResult) {
-      markComparedSecure(ws.compareResult.labId);
-    }
-  }, [ws.compareResult, markComparedSecure]);
-
+/** Record a passed Test My Fix so the Verify modal can suggest the next unfinished lab. */
+function usePassedLabSync(ws: LabWorkspaceController, progress: LearningProgressController): void {
+  const { markPassedVerify } = progress;
   useEffect(() => {
     if (ws.verifyResult?.passed) {
       markPassedVerify(ws.verifyResult.lab_id);
@@ -94,14 +67,11 @@ export function App(): JSX.Element {
   const colorMode = useColorMode();
   const layout = useWorkspaceLayout();
   const progress = useLearningProgress();
-  const [isCatalogOpen, setIsCatalogOpen] = useState<boolean>(false);
   const [isGlossaryOpen, setIsGlossaryOpen] = useState<boolean>(false);
   const [glossaryTermId, setGlossaryTermId] = useState<string | null>(null);
 
-  useProgressMilestoneSync(ws, progress);
+  usePassedLabSync(ws, progress);
 
-  const openCatalog = useCallback((): void => setIsCatalogOpen(true), []);
-  const closeCatalog = useCallback((): void => setIsCatalogOpen(false), []);
   const openGlossary = useCallback((termId?: string): void => {
     setGlossaryTermId(termId ?? null);
     setIsGlossaryOpen(true);
@@ -128,7 +98,7 @@ export function App(): JSX.Element {
   }, [refreshSource]);
 
   useTraceShortcuts({
-    enabled: !(ws.isVerifyModalOpen || isCatalogOpen || isGlossaryOpen),
+    enabled: !(ws.isVerifyModalOpen || isGlossaryOpen),
     hasTrace: ws.playback.trace.length > 0,
     onPrev: ws.playback.prevStep,
     onNext: ws.playback.nextStep,
@@ -142,8 +112,6 @@ export function App(): JSX.Element {
     [pipeline.trace, pipeline.activeIndex, status],
   );
   const hasFrontendTests = ws.selectedLab?.verifyTests.some(isFrontendVerifyTest) ?? false;
-  const passedLabsCount = useMemo(() => progress.countPassedLabs(ws.labs), [progress, ws.labs]);
-  const selectedProgress = ws.selectedLab ? progress.getLabProgress(ws.selectedLab.id) : undefined;
 
   return (
     // lg:h-screen: a fixed-height root (not just min-h-screen) is what lets the two
@@ -159,14 +127,12 @@ export function App(): JSX.Element {
         colorMode={colorMode.preference}
         onChangeColorMode={colorMode.setPreference}
         layoutMode={layout.layoutMode}
-        passedLabsCount={passedLabsCount}
         isResettingDb={ws.isResettingDb}
         isVerifying={ws.isVerifying}
         isDownloading={ws.isDownloading}
         onSelectLab={ws.selectLab}
         onChangeMode={ws.changeMode}
         onChangeLayoutMode={layout.setLayoutMode}
-        onOpenCatalog={openCatalog}
         onOpenGlossary={openGlossaryRoot}
         onResetDb={onResetDb}
         onVerify={onVerify}
@@ -189,7 +155,6 @@ export function App(): JSX.Element {
             lab={ws.selectedLab}
             mode={ws.mode}
             isCompare={ws.viewMode === 'compare'}
-            activeTab={ws.activeTab}
             hasFrontendSink={hasFrontendTests}
             actors={ws.actors}
             actor={ws.actor}
@@ -205,7 +170,6 @@ export function App(): JSX.Element {
             playbackStatus={ws.playback.status}
             playbackSpeed={ws.playback.speed}
             showWelcomeBanner={!progress.onboardingDismissed && ws.selectedLab !== null}
-            labProgress={selectedProgress}
             onPayloadChange={ws.updatePayload}
             onChangeActor={ws.changeActor}
             onSelectSamplePayload={ws.applySamplePayload}
@@ -213,7 +177,6 @@ export function App(): JSX.Element {
             onSelectPipelineLayer={ws.selectPipelineLayer}
             onSelectPipelineStep={pipeline.onSelectStep}
             onDismissWelcome={progress.dismissOnboarding}
-            onOpenCatalog={openCatalog}
             onOpenGlossary={openGlossary}
             onSwitchMode={ws.changeMode}
             onOpenDiff={openDiffTab}
@@ -252,11 +215,9 @@ export function App(): JSX.Element {
         ws={ws}
         progress={progress}
         hasFrontendTests={hasFrontendTests}
-        isCatalogOpen={isCatalogOpen}
         isGlossaryOpen={isGlossaryOpen}
         glossaryTermId={glossaryTermId}
         onOpenDiff={openDiffTab}
-        onCloseCatalog={closeCatalog}
         onCloseGlossary={closeGlossary}
       />
     </div>

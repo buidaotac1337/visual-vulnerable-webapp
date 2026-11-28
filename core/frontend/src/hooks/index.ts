@@ -29,4 +29,4 @@ export type { UseTraceShortcutsOptions } from './useTraceShortcuts';
 export { useWorkspaceLayout } from './useWorkspaceLayout';
 export type { WorkspaceLayoutController } from './useWorkspaceLayout';
 export { useLearningProgress } from './useLearningProgress';
-export type { LabStepProgress, LearningProgressController } from './useLearningProgress';
+export type { LearningProgressController } from './useLearningProgress';

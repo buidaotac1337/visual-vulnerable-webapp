@@ -40,7 +40,6 @@ Workspace chia làm hai bề mặt:
 | Điều khiển | Chức năng |
 | :--- | :--- |
 | **Chọn bài lab** | Danh sách lab được backend tự phát hiện trong `labs/`. Đổi lab sẽ xóa trace và kết quả kiểm thử của lab trước. |
-| **Lộ trình (`X/9`)** | Mở hộp thoại danh mục các bài lab theo mức độ (`Cơ bản` → `Trung bình`), có tìm kiếm và thanh tiến độ số bài đã vượt qua **Test My Fix**. |
 | **Từ điển** | Mở từ điển bảo mật web tiếng Việt (giao diện VVWA, lỗ hổng, cách phòng vệ) kèm ví dụ đời thường cho người mới. |
 | **Badge API** | `API: OK (v…)` khi backend sẵn sàng; hiện thông báo lỗi khi không kết nối được. |
 | **Vulnerable / Secure / Song song** | Chọn bản cài đặt sẽ thực thi (`backend/vulnerable.py` hoặc `backend/secure.py`). Dữ liệu đã nhập được giữ nguyên khi gạt. Chấm màu trên nút Vulnerable và Secure là kết quả lần chạy gần nhất của mode đó (đỏ: bị khai thác, xanh: đã chặn, xám: bình thường, vàng: lỗi). **Song song** chạy cùng payload trên cả hai bản: xem [mục 4.1](#41-chế-độ-song-song). |
@@ -54,10 +53,9 @@ Workspace chia làm hai bề mặt:
 
 | Khu vực | Chức năng |
 | :--- | :--- |
-| **Banner làm quen** | Chỉ hiện ở lần truy cập đầu (không chặn thao tác, ẩn vĩnh viễn khi bấm *Đã hiểu*), giới thiệu nhanh mô hình hai cột cùng lối tắt tới **Lộ trình** và **Từ điển**. |
+| **Banner làm quen** | Chỉ hiện ở lần truy cập đầu (không chặn thao tác, ẩn vĩnh viễn khi bấm *Đã hiểu*), giới thiệu nhanh mô hình hai cột cùng lối tắt tới **Từ điển**. |
 | **Pipeline** | Ba node `MiniShop UI → FastAPI → PostgreSQL`. Node sáng lên khi trace chạy tới tầng đó và giữ màu trạng thái nghiêm trọng nhất đã gặp. Bấm vào node để nhảy tới bước đầu tiên của tầng và dòng code tương ứng. |
 | **Thông tin lab & Hiểu nhanh 30 giây** | Tiêu đề, nhóm lỗ hổng, mức độ, tóm tắt kịch bản và thẻ mở rộng giải thích bằng ví dụ đời thường, hậu quả thực tế, gợi ý thử nhanh, đường dẫn file cần sửa (sao chép 1-click) và chip mở thẳng **Từ điển**. |
-| **Checklist 4 bước học** | Tự động đánh dấu tiến độ 4 chặng (*Thử tấn công* → *So sánh bản vá* → *Xem Diff* → *Tự vá & chấm bài*) và cung cấp nút tắt chuyển chế độ/tab tương ứng (lưu trong `localStorage`). |
 | **Persona** | Chỉ hiện ở lab có khai báo `actors`. Chọn người dùng đang đăng nhập; giá trị được gửi qua header `X-VVWA-Actor`. |
 | **Giao diện lab** | Form MiniShop riêng của từng lab (`frontend/LabView.tsx`). Lab chưa có giao diện riêng dùng **generic runner**: nhập tên action và payload JSON rồi gửi. |
 | **Payload mẫu** | Chip điền sẵn dữ liệu vào form, phân biệt trực quan giữa **Thử tấn công** và **Luồng hợp lệ**; ô nhập nháy nhẹ và nhắc người dùng bấm nút gửi. Chip có gắn persona sẽ đổi persona cùng lúc. |

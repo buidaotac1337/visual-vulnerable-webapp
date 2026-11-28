@@ -1,24 +1,22 @@
 import type { JSX } from 'react';
-import { BookOpen, Code2, Compass, FlaskConical, Sparkles, X } from 'lucide-react';
+import { BookOpen, Code2, FlaskConical, Sparkles, X } from 'lucide-react';
 
 /** Props for the non-blocking inline onboarding banner. */
 export interface WelcomeBannerProps {
   isVisible: boolean;
-  onOpenCatalog: () => void;
   onOpenGlossary: () => void;
   onDismiss: () => void;
 }
 
 /**
  * Render a compact, non-blocking welcome banner for first-time learners explaining
- * the two-surface MiniShop + Code Inspector workflow and linking to the catalog and glossary.
+ * the two-surface MiniShop + Code Inspector workflow and linking to the glossary.
  *
  * @param props - Visibility flag and action callbacks.
  * @returns Rendered WelcomeBanner section, or `null` when hidden.
  */
 export function WelcomeBanner({
   isVisible,
-  onOpenCatalog,
   onOpenGlossary,
   onDismiss,
 }: WelcomeBannerProps): JSX.Element | null {
@@ -84,17 +82,8 @@ export function WelcomeBanner({
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button
           type="button"
-          onClick={onOpenCatalog}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-large bg-brand-bold px-3 py-1.5 text-xs font-semibold text-inverse hover:bg-brand-bold-hovered"
-        >
-          <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Xem lộ trình 9 bài lab</span>
-        </button>
-
-        <button
-          type="button"
           onClick={onOpenGlossary}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-large border border-default bg-surface-raised px-3 py-1.5 text-xs font-medium text-subtle hover:bg-neutral-subtle-hovered"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-large bg-brand-bold px-3 py-1.5 text-xs font-semibold text-inverse hover:bg-brand-bold-hovered"
         >
           <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Mở từ điển bảo mật</span>
